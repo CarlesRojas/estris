@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+## 0.4.2 - 2026-11-30
+
 - Dock Preview: Ghostty windows (and others that fit themselves to the screen) stretched to the bottom no longer get shrunk when you move quickly on and off the Dock.
+- Performance improvements and bug fixes.
 
 ## 0.4.1 - 2026-11-30
 
