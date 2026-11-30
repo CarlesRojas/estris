@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+## 0.4.1 - 2026-11-30
+
 - Dock Preview: with the Dock set to hide automatically, windows stretched to the bottom of the screen no longer get shrunk to make room for it.
+- Performance improvements and bug fixes.
 
 ## 0.4.0 - 2026-11-12
 
