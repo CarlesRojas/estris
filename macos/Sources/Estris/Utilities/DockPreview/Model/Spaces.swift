@@ -181,8 +181,16 @@ final class SpaceTrip {
 /// Keeps an automatically hidden Dock showing while the preview is open, by turning autohide
 /// off for that time (CoreDock, looked up at run time). A marker saved first puts it back at
 /// the next launch should Estris quit before it could.
+///
+/// Turning autohide off makes macOS shrink or move every window reaching into the Dock's
+/// space, and turning it back on doesn't undo that. So the normal windows' frames are noted
+/// first and put back once the Dock has shown, and again when the hold ends: with the Dock
+/// hidden, windows stretched to the bottom keep their size.
+@MainActor
 enum DockHold {
     private static let restoreKey = "dockPreviewRestoreAutohide"
+    /// When, after autohide is turned off, to put back windows macOS has fitted around the Dock.
+    private static let restoreDelays: [TimeInterval] = [0.3, 0.8]
 
     private static let handle = dlopen("/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices", RTLD_LAZY)
     private static let getAutohide: (@convention(c) () -> UInt8)? = handle.flatMap { dlsym($0, "CoreDockGetAutoHideEnabled") }
@@ -190,18 +198,69 @@ enum DockHold {
     private static let setAutohide: (@convention(c) (UInt8) -> Void)? = handle.flatMap { dlsym($0, "CoreDockSetAutoHideEnabled") }
         .map { unsafeBitCast($0, to: (@convention(c) (UInt8) -> Void).self) }
 
+    /// Other apps' normal windows on screen when the hold began, by window server number, in
+    /// the window server's coordinates (top left origin).
+    private static var savedFrames: [CGWindowID: (pid: pid_t, frame: CGRect)] = [:]
+    /// Bumped on every begin and end, so restores scheduled for an earlier hold are dropped.
+    private static var generation = 0
+
     static var isHolding: Bool { UserDefaults.standard.bool(forKey: restoreKey) }
 
     /// Only when the Dock hides itself.
     static func begin() {
         guard !isHolding, let getAutohide, let setAutohide, getAutohide() != 0 else { return }
+        savedFrames = normalWindows()
+        generation += 1
+        let hold = generation
         UserDefaults.standard.set(true, forKey: restoreKey)
         setAutohide(0)
+        for delay in restoreDelays {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                MainActor.assumeIsolated {
+                    guard generation == hold, isHolding else { return }
+                    restoreFrames()
+                }
+            }
+        }
     }
 
     static func end() {
         guard isHolding, let setAutohide else { return }
+        generation += 1
         setAutohide(1)
         UserDefaults.standard.removeObject(forKey: restoreKey)
+        restoreFrames()
+        savedFrames = [:]
+    }
+
+    private static func normalWindows() -> [CGWindowID: (pid: pid_t, frame: CGRect)] {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+        var windows: [CGWindowID: (pid: pid_t, frame: CGRect)] = [:]
+        for info in list {
+            guard (info[kCGWindowLayer as String] as? NSNumber)?.intValue == 0,
+                  let number = (info[kCGWindowNumber as String] as? NSNumber)?.uint32Value,
+                  let pid = (info[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value,
+                  pid != getpid(),
+                  let bounds = info[kCGWindowBounds as String] as? [String: Any],
+                  let frame = CGRect(dictionaryRepresentation: bounds as CFDictionary)
+            else { continue }
+            windows[number] = (pid, frame)
+        }
+        return windows
+    }
+
+    /// Puts back the windows macOS has moved or resized since the hold began.
+    private static func restoreFrames() {
+        guard !savedFrames.isEmpty else { return }
+        let current = normalWindows()
+        for (number, saved) in savedFrames {
+            guard let now = current[number]?.frame, !isSame(now, saved.frame) else { continue }
+            AXWindow.of(pid: saved.pid, number: number, frame: AXWindow.appKitRect(now))?
+                .setFrame(AXWindow.appKitRect(saved.frame))
+        }
+    }
+
+    private static func isSame(_ a: CGRect, _ b: CGRect) -> Bool {
+        abs(a.minX - b.minX) < 1 && abs(a.minY - b.minY) < 1 && abs(a.width - b.width) < 1 && abs(a.height - b.height) < 1
     }
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dock Preview: with the Dock set to hide automatically, windows stretched to the bottom of the screen no longer get shrunk to make room for it.
+
 ## 0.4.0 - 2026-11-12
 
 - Resizing a window no longer also resizes a window behind it whose edge happens to line up with the one you drag.
