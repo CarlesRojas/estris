@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dock Preview: Ghostty windows (and others that fit themselves to the screen) stretched to the bottom no longer get shrunk when you move quickly on and off the Dock.
+
 ## 0.4.1 - 2026-11-30
 
 - Dock Preview: with the Dock set to hide automatically, windows stretched to the bottom of the screen no longer get shrunk to make room for it.

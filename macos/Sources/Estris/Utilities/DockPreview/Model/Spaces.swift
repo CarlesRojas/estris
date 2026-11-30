@@ -182,15 +182,18 @@ final class SpaceTrip {
 /// off for that time (CoreDock, looked up at run time). A marker saved first puts it back at
 /// the next launch should Estris quit before it could.
 ///
-/// Turning autohide off makes macOS shrink or move every window reaching into the Dock's
-/// space, and turning it back on doesn't undo that. So the normal windows' frames are noted
-/// first and put back once the Dock has shown, and again when the hold ends: with the Dock
-/// hidden, windows stretched to the bottom keep their size.
+/// Turning autohide off shrinks the screen's visible area, and some windows get fitted into
+/// it (Ghostty clamps its windows on every screen change, a while later), never growing back
+/// once autohide is on again. So the normal windows' frames are noted first and put back a
+/// few times after the hold begins and after it ends, as the fitting can land after a short
+/// hold is already over. Frames noted stay until things settle, so a hold starting again
+/// right away doesn't take a fitted frame for the window's own.
 @MainActor
 enum DockHold {
     private static let restoreKey = "dockPreviewRestoreAutohide"
-    /// When, after autohide is turned off, to put back windows macOS has fitted around the Dock.
+    /// When, after autohide is turned off or on, to put back windows fitted around the Dock.
     private static let restoreDelays: [TimeInterval] = [0.3, 0.8]
+    private static let settleDelays: [TimeInterval] = [0.3, 0.8, 1.5]
 
     private static let handle = dlopen("/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices", RTLD_LAZY)
     private static let getAutohide: (@convention(c) () -> UInt8)? = handle.flatMap { dlsym($0, "CoreDockGetAutoHideEnabled") }
@@ -198,10 +201,12 @@ enum DockHold {
     private static let setAutohide: (@convention(c) (UInt8) -> Void)? = handle.flatMap { dlsym($0, "CoreDockSetAutoHideEnabled") }
         .map { unsafeBitCast($0, to: (@convention(c) (UInt8) -> Void).self) }
 
-    /// Other apps' normal windows on screen when the hold began, by window server number, in
-    /// the window server's coordinates (top left origin).
+    /// Other apps' normal windows on screen before the Dock was held, by window server number,
+    /// in the window server's coordinates (top left origin). Kept until things settle after
+    /// the last hold ends.
     private static var savedFrames: [CGWindowID: (pid: pid_t, frame: CGRect)] = [:]
-    /// Bumped on every begin and end, so restores scheduled for an earlier hold are dropped.
+    /// Bumped on every begin and end, so a settle scheduled before a newer hold or end doesn't
+    /// forget the frames.
     private static var generation = 0
 
     static var isHolding: Bool { UserDefaults.standard.bool(forKey: restoreKey) }
@@ -209,19 +214,12 @@ enum DockHold {
     /// Only when the Dock hides itself.
     static func begin() {
         guard !isHolding, let getAutohide, let setAutohide, getAutohide() != 0 else { return }
-        savedFrames = normalWindows()
+        // Frames still noted from a hold that just ended are the windows' own: they win.
+        savedFrames = normalWindows().merging(savedFrames) { _, earlier in earlier }
         generation += 1
-        let hold = generation
         UserDefaults.standard.set(true, forKey: restoreKey)
         setAutohide(0)
-        for delay in restoreDelays {
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                MainActor.assumeIsolated {
-                    guard generation == hold, isHolding else { return }
-                    restoreFrames()
-                }
-            }
-        }
+        scheduleRestores(after: restoreDelays, forgettingAtEnd: false)
     }
 
     static func end() {
@@ -230,7 +228,23 @@ enum DockHold {
         setAutohide(1)
         UserDefaults.standard.removeObject(forKey: restoreKey)
         restoreFrames()
-        savedFrames = [:]
+        scheduleRestores(after: settleDelays, forgettingAtEnd: true)
+    }
+
+    /// Restores at each delay; with `forgettingAtEnd`, the noted frames are dropped after the
+    /// last one, unless a hold or end came since.
+    private static func scheduleRestores(after delays: [TimeInterval], forgettingAtEnd: Bool) {
+        let scheduled = generation
+        for (index, delay) in delays.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                MainActor.assumeIsolated {
+                    restoreFrames()
+                    if forgettingAtEnd, index == delays.count - 1, generation == scheduled, !isHolding {
+                        savedFrames = [:]
+                    }
+                }
+            }
+        }
     }
 
     private static func normalWindows() -> [CGWindowID: (pid: pid_t, frame: CGRect)] {
