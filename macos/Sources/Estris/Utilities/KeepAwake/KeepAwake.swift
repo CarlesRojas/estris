@@ -7,8 +7,9 @@ import SwiftUI
 /// idle for as long as chosen for the current power source (power adapter or battery). Idle
 /// means no mouse, keyboard or trackpad input and nothing else keeping the display on (a
 /// playing video does); any of those starts the count again. Once idle for that long it starts
-/// the screen saver or puts the Mac to sleep, and holds again when the Mac wakes or is used. Owns
-/// everything it needs, so the app only has to create it and call `start()`.
+/// the screen saver or puts the Mac to sleep, and holds again when the Mac wakes or is used.
+/// While on, the menu bar menu can also keep the Mac awake with the lid closed for a while
+/// (`lidAwake`). Owns everything it needs, so the app only has to create it and call `start()`.
 @MainActor
 final class KeepAwake {
     /// How often to look again while another app keeps the display on, in case the change
@@ -22,6 +23,7 @@ final class KeepAwake {
 
     let settings = KeepAwakeSettings()
     let status = KeepAwakeStatus()
+    let lidAwake: LidAwake
     private let appLog: AppLog
     private lazy var power = PowerSource { [weak self] in self?.evaluate() }
     private var observers: Set<AnyCancellable> = []
@@ -35,6 +37,7 @@ final class KeepAwake {
 
     init(log: AppLog) {
         appLog = log
+        lidAwake = LidAwake(log: log)
     }
 
     func start() {
@@ -70,9 +73,20 @@ final class KeepAwake {
             .store(in: &observers)
     }
 
+    /// Estris is quitting: the lid puts the Mac to sleep again.
+    func stop() {
+        lidAwake.stop()
+    }
+
+    /// Keep Awake on Lid Close, for the time chosen in Settings.
+    func keepAwakeOnLidClose() {
+        guard settings.isEnabled, let seconds = settings.lidClose.seconds else { return }
+        lidAwake.turnOn(for: seconds)
+    }
+
     /// The pane shown for this utility in Settings.
     func settingsPane() -> some View {
-        KeepAwakePane(settings: settings, status: status)
+        KeepAwakePane(settings: settings, status: status, lidAwake: lidAwake)
     }
 
     /// Decides whether to hold the Mac awake now, and when to look again.
@@ -82,6 +96,7 @@ final class KeepAwake {
         stopWatchingActivity()
         status.isOnBattery = PowerSource.isOnBattery
         guard settings.isEnabled else {
+            lidAwake.turnOff()
             release()
             status.state = .off
             return

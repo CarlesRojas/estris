@@ -23,6 +23,10 @@ APP="build/Estris.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp "$BIN_DIR/Estris" "$APP/Contents/MacOS/Estris"
+# Keep Awake's helper, run as root by launchd once approved in Login Items.
+cp "$BIN_DIR/EstrisPowerHelper" "$APP/Contents/MacOS/EstrisPowerHelper"
+mkdir -p "$APP/Contents/Library/LaunchDaemons"
+cp Resources/LaunchDaemons/*.plist "$APP/Contents/Library/LaunchDaemons/"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 mkdir -p "$APP/Contents/Resources"
 cp -R Resources/Localization/*.lproj "$APP/Contents/Resources/"
@@ -56,7 +60,7 @@ HARDENED=()
 if [[ "${RELEASE:-}" == 1 && "$IDENTITY" != "-" ]]; then
     HARDENED=(--options runtime --timestamp)
 fi
-# Inside out: Sparkle's helpers, then the framework, then the app.
+# Inside out: Sparkle's helpers, then the framework, the power helper, then the app.
 FRAMEWORK="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
 for item in "$FRAMEWORK"/XPCServices/*.xpc; do
     if [[ -e "$item" ]]; then
@@ -68,6 +72,8 @@ for item in "$FRAMEWORK/Autoupdate" "$FRAMEWORK/Updater.app" "$APP/Contents/Fram
         codesign --force ${HARDENED[@]+"${HARDENED[@]}"} --sign "$IDENTITY" "$item"
     fi
 done
+# Its identifier is what the app checks before talking to it.
+codesign --force ${HARDENED[@]+"${HARDENED[@]}"} --identifier com.carlesrojas.Estris.PowerHelper --sign "$IDENTITY" "$APP/Contents/MacOS/EstrisPowerHelper"
 if [[ "${#HARDENED[@]}" -gt 0 ]]; then
     codesign --force "${HARDENED[@]}" --entitlements Resources/Estris.entitlements --sign "$IDENTITY" "$APP"
 else

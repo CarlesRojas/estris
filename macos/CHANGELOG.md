@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep Awake: a new Keep Awake on Lid Close button in the menu bar menu keeps your Mac awake with the lid closed for a while (1 hour by default, set in Settings > Keep Awake), then lets it sleep. It needs Estris's background helper, allowed once in Login Items.
+
 ## 0.4.2 - 2026-11-30
 
 - Dock Preview: Ghostty windows (and others that fit themselves to the screen) stretched to the bottom no longer get shrunk when you move quickly on and off the Dock.

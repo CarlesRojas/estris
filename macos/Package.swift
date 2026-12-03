@@ -10,8 +10,18 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "Estris",
-            dependencies: [.product(name: "Sparkle", package: "Sparkle")],
+            dependencies: [.product(name: "Sparkle", package: "Sparkle"), "EstrisPowerShared"],
             path: "Sources/Estris"
-        )
+        ),
+        // Runs as root to keep the Mac awake with the lid closed; see its main.swift.
+        .executableTarget(
+            name: "EstrisPowerHelper",
+            dependencies: ["EstrisPowerShared"],
+            path: "Sources/EstrisPowerHelper"
+        ),
+        .target(
+            name: "EstrisPowerShared",
+            path: "Sources/EstrisPowerShared"
+        ),
     ]
 )

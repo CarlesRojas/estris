@@ -68,6 +68,7 @@ Clicking the menu bar icon opens a menu below it in the clipboard overlay's defa
 - **Volume Mixer**: the same rows as its pane, titled **System Volume** and **Apps Volume**.
 - **Clipboard**: the most recent entries (off by default), each with its source app and one line of it; a click pastes it into the app in front, as the overlay does. A **Clear History** button (on by default) empties the history.
 - **Color Picker**: the recent colors (off by default), a click copies one; a **Pick a Color** button (on by default) that starts picking.
+- **Keep Awake**: the **Keep Awake on Lid Close** button (on by default; see Keep Awake).
 
 Then **Settings** and **Quit** side by side at the bottom, as capsules, set apart from the groups above by three times the gap between groups. The menu hangs a little below the menu bar; its corners are concentric with the capsule buttons, and each part (System Volume, Apps Volume, Clipboard, Color Picker) sits in its own rounded box. In dark mode the menu is a shade darker than the overlay's surface and the boxes a lighter grey; in light mode the menu is almost white and the boxes a light grey, concentric with the menu; no separator lines. A click outside, Esc or another click on the icon closes it.
 
@@ -76,6 +77,7 @@ Then **Settings** and **Quit** side by side at the bottom, as capsules, set apar
 - **Volume Mixer**: **Show System Volume**, with **Show Output** and **Show Microphone** under it (they do nothing while it is off), **Show Apps Volume**, **Show device pickers** (all on) and **Show volume percentages** (off).
 - **Clipboard**: **Show recent entries** (off) and how many (**Entries**, 1 to 10, default 5), **Show Clear History button** (on).
 - **Color Picker**: **Show Pick a Color button** (on) and **Show recent colors** (off).
+- **Keep Awake**: **Show Keep Awake on Lid Close button** (on).
 
 **Reset to Defaults** puts the icon and all of these back.
 
@@ -211,7 +213,9 @@ Keeps the Mac and its display awake until it has been idle for a chosen time, th
 - While not idle for that long it holds a `PreventUserIdleDisplaySleep` power assertion; once idle for that long it releases it and starts the screen saver (**Start the screen saver instead of sleeping**, on by default) or puts the Mac to sleep (`pmset sleepnow`); a global input monitor or the screen or Mac waking holds it again. Waking counts as activity, so the count starts over instead of sleeping again straight away.
 - It looks again exactly when the idle time would run out, and whenever macOS posts that power assertions changed (an app starts or stops keeping the Mac awake); while another app keeps the display on it also looks every 5 seconds, in case that notice doesn't come. Which apps keep the display on is logged under Developer > Logs as it changes.
 - Plugging in or out (IOKit power source notifications) applies the other choice at once. "Don't keep awake" pauses it; "Indefinitely" always holds.
-- **Status** (while on): the power source; the state, refreshed every second while the pane is open (Active while the Mac is used, meaning input within the last second, or while another app keeps the display on; Inactive while counting down; Inactive, macOS sleep settings apply once the time is up; Always on; Not keeping awake); and, while counting, **Sleeps in** with a countdown of whole seconds left (full while the Mac is used, 0:00 during the last second) that ticks while the pane is open.
+- **Keep Awake on Lid Close**: while Keep Awake is on, the menu bar menu has a **Keep Awake on Lid Close** button, off at every launch. A click keeps the Mac awake with the lid closed for **Keep awake for** (15 or 30 minutes, 1, 2, 4 or 8 hours; default 1 hour; never indefinitely, as the Mac may be in a bag); the button then fills with the accent colour and shows the time left, and a click turns it off. When the time runs out it turns off, and the Mac goes to sleep right away if the lid is still closed. Turning Keep Awake off turns it off too.
+- It sets `pmset -a disablesleep 1`, which needs root, so it is done by Estris's power helper (`Sources/EstrisPowerHelper`, `Contents/MacOS/EstrisPowerHelper`): a launchd daemon (`Resources/LaunchDaemons/com.carlesrojas.Estris.PowerHelper.plist`, copied to `Contents/Library/LaunchDaemons`) registered with `SMAppService.daemon` on the first click and approved once in System Settings > Login Items; until then the click opens Login Items, the menu warns while it waits for approval, and the pane shows **Background helper** (Allowed, Waiting for approval, Not set up yet) with **Open Login Items**. The app talks to it over XPC (`PowerHelperProtocol` in `Sources/EstrisPowerShared`); each side checks the other's code signature (its identifier, and the same team; only the identifier in ad-hoc builds, where SMAppService may refuse to register it). The helper turns the setting off when the time runs out, when asked, and when Estris's connection goes (quit, crash, update), putting the Mac to sleep then if the lid is closed (`AppleClamshellState`); it also turns it off when it starts (`RunAtLoad`, so after a restart), and quits once nobody is connected, so launchd opens the updated one next time.
+- **Status** (while on): the power source; the state, refreshed every second while the pane is open (Active while the Mac is used, meaning input within the last second, or while another app keeps the display on; Inactive while counting down; Inactive, macOS sleep settings apply once the time is up; Always on; Not keeping awake); while counting, **Sleeps in** with a countdown of whole seconds left (full while the Mac is used, 0:00 during the last second) that ticks while the pane is open; and, while Keep Awake on Lid Close is on, **Awake with the lid closed for** with the time left.
 
 ## Rounded Corners
 
@@ -297,7 +301,7 @@ macos/Sources/Estris/
       Settings/                the Dock Preview pane
     KeepAwake/
       KeepAwake.swift          owns the utility: power assertion and timer
-      Model/                   settings, status, power source
+      Model/                   settings, status, power source, Keep Awake on Lid Close (talks to the power helper)
       Settings/                the Keep Awake pane
     RoundedCorners/
       RoundedCorners.swift     owns the utility: a black corner window per screen corner
@@ -314,6 +318,8 @@ macos/Sources/Estris/
         Components/            cards and chips shared by the styles
         Styles/                one view per overlay style
       Settings/                the Clipboard Manager settings pane and its tabs
+macos/Sources/EstrisPowerHelper/  the power helper: a root launchd daemon for Keep Awake on Lid Close
+macos/Sources/EstrisPowerShared/  what the app and the helper share: names, the XPC protocol, signature checks
 ```
 
 To add a utility: create `Utilities/<Name>/` with a class like `ClipboardManager` (a `start()`, an on/off setting and a `settingsPane()` that begins with `UtilityHeader`, then, if it needs any, a `PermissionsSection` listing them and why), create and start it in `AppDelegate`, and add a case for it to `SettingsPane` in `Settings/SettingsView.swift`, put it in a `SettingsGroup`, and report its state in `isOn(_:)`.

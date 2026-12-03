@@ -47,6 +47,7 @@
 "After 5 seconds" = "Après 5 secondes";
 "All Utilities" = "Tous les utilitaires";
 "Allow" = "Autoriser";
+"Allow Estris in Login Items to keep your Mac awake with the lid closed." = "Autorisez Estris dans Ouverture pour garder le Mac éveillé capot fermé.";
 "Allow System Audio Recording to change each app's sound." = "Autorisez l'Enregistrement audio du système pour changer le son de chaque app.";
 "Allow what %@ needs?" = "Autoriser ce dont %@ a besoin ?";
 "Allowed" = "Autorisé";
@@ -64,6 +65,8 @@
 "Arrange All Windows" = "Organiser toutes les fenêtres";
 "Auto Arrange All Windows" = "Organiser toutes les fenêtres";
 "Auto Quit" = "Fermeture automatique";
+"Awake with the lid closed for" = "Éveillé capot fermé pendant encore";
+"Background helper" = "Assistant en arrière-plan";
 "Battery" = "Batterie";
 "Bottom edge: thirds" = "Bord inférieur : tiers";
 "Bottom edge: two thirds when sliding to the middle" = "Bord inférieur : deux tiers en glissant vers le centre";
@@ -95,6 +98,7 @@
 "Clipboard" = "Presse-papiers";
 "Clipboard history is empty" = "L’historique du presse-papiers est vide";
 "Close Window" = "Fermer la fenêtre";
+"Closing the lid won't put your Mac to sleep for %@." = "Fermer le capot ne mettra pas le Mac en veille pendant %@.";
 "Color" = "Couleur";
 "Color Picker" = "Pipette";
 "Copied" = "Copié";
@@ -176,6 +180,8 @@
 "Indefinitely" = "Indéfiniment";
 "Insert" = "Insertion";
 "It is running from where it was downloaded. In Applications it stays installed and can open at login." = "Il s’exécute depuis l’endroit où il a été téléchargé. Dans Applications, il reste installé et peut s’ouvrir à l’ouverture de session.";
+"Keep awake for" = "Garder éveillé pendant";
+"Keep Awake on Lid Close" = "Garder éveillé capot fermé";
 "Keep new windows and apps you switch to in front" = "Garder au premier plan les nouvelles fenêtres et les apps que vous activez";
 "Keep Awake" = "Garder éveillé";
 "Keep them in front for" = "Les garder au premier plan pendant";
@@ -245,6 +251,7 @@
 "Not granted" = "Non accordé";
 "Not keeping awake" = "Ne garde pas éveillé";
 "Not Now" = "Plus tard";
+"Not set up yet" = "Pas encore configuré";
 "Nothing" = "Rien";
 "Nothing copied yet." = "Rien n'a encore été copié.";
 "Nothing logged yet." = "Rien n’a encore été consigné.";
@@ -270,6 +277,7 @@
 "Open after hovering for" = "Ouvrir après un survol de";
 "Open at login" = "Ouvrir à l’ouverture de session";
 "Open Keyboard Shortcuts" = "Ouvrir les raccourcis clavier";
+"Open Login Items" = "Ouvrir Ouverture";
 "Open overlay" = "Ouvrir le panneau";
 "Open System Settings" = "Ouvrir Réglages Système";
 "New windows and popups, and apps opened, clicked or picked with ⌘Tab or in Mission Control, are often away from the pointer; this leaves time to get there." = "Les nouvelles fenêtres et pop-ups, et les apps ouvertes, cliquées ou choisies avec ⌘Tab ou dans Mission Control, sont souvent loin du pointeur ; cela laisse le temps d’y aller.";
@@ -360,6 +368,7 @@
 "Show Desktop" = "Afficher le bureau";
 "Show device pickers" = "Afficher les sélecteurs d'appareil";
 "Show Dock Preview's hover area" = "Afficher la zone de survol de l'Aperçu du Dock";
+"Show Keep Awake on Lid Close button" = "Afficher le bouton Garder éveillé capot fermé";
 "Show Microphone" = "Afficher Micro";
 "Show only windows on the current desktop" = "Afficher uniquement les fenêtres du bureau actuel";
 "Show Output" = "Afficher Sortie";
@@ -421,6 +430,9 @@
 "Top Right" = "En haut à droite";
 "Top right corner" = "Coin supérieur droit";
 "Try Again" = "Réessayer";
+"Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items." = "Activez-le depuis le menu de la barre des menus. Fermer le capot ne met alors pas le Mac en veille avant la fin du temps choisi, et il se met en veille à ce moment-là si le capot est toujours fermé. Nécessite l’assistant en arrière-plan d’Estris, autorisé une fois dans Ouverture.";
+"Turn Off Keep Awake on Lid Close" = "Désactiver Garder éveillé capot fermé";
+"Turn off: closing the lid puts your Mac to sleep again." = "Désactiver : fermer le capot remet le Mac en veille.";
 "Unknown app" = "App inconnue";
 "Unknown device %@" = "Appareil inconnu %@";
 "Unmute" = "Réactiver le son";
@@ -437,6 +449,7 @@
 "Volume Down" = "Baisser le volume";
 "Volume Mixer" = "Mélangeur de volume";
 "Volume Up" = "Augmenter le volume";
+"Waiting for approval" = "En attente d’autorisation";
 "Website" = "Site web";
 "When off, the history keeps the order things were copied in, and ⌘V keeps pasting the last copied text." = "Désactivé, l’historique garde l’ordre de copie et ⌘V continue de coller le dernier texte copié.";
 "Width" = "Largeur";

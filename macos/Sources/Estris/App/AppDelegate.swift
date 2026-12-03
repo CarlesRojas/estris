@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Opened by macOS at login, rather than by the user.
     private var launchedAtLogin = false
     private var accessibilityWatch: Timer?
-    private lazy var menuBar = MenuBarController(volumeMixer: volumeMixer, clipboard: clipboard, colorPicker: colorPicker) { [weak self] in
+    private lazy var menuBar = MenuBarController(volumeMixer: volumeMixer, clipboard: clipboard, colorPicker: colorPicker, keepAwake: keepAwake) { [weak self] in
         self?.openSettings()
     }
 
@@ -93,6 +93,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         remap.stop()
         // An automatically hidden Dock held showing by Dock Preview hides itself again.
         DockHold.end()
+        // Closing the lid puts the Mac to sleep again.
+        keepAwake.stop()
     }
 
     private func openSettings() {

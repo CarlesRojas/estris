@@ -47,6 +47,7 @@
 "After 5 seconds" = "Após 5 segundos";
 "All Utilities" = "Todos os utilitários";
 "Allow" = "Permitir";
+"Allow Estris in Login Items to keep your Mac awake with the lid closed." = "Permita o Estris em Itens de Início para manter o Mac acordado com a tampa fechada.";
 "Allow System Audio Recording to change each app's sound." = "Permita a Gravação de Áudio do Sistema para mudar o som de cada app.";
 "Allow what %@ needs?" = "Permitir o que %@ precisa?";
 "Allowed" = "Permitido";
@@ -64,6 +65,8 @@
 "Arrange All Windows" = "Organizar todas as janelas";
 "Auto Arrange All Windows" = "Organizar todas as janelas";
 "Auto Quit" = "Encerramento automático";
+"Awake with the lid closed for" = "Acordado com a tampa fechada por mais";
+"Background helper" = "Ajudante em segundo plano";
 "Battery" = "Bateria";
 "Bottom edge: thirds" = "Borda inferior: terços";
 "Bottom edge: two thirds when sliding to the middle" = "Borda inferior: dois terços ao deslizar para o meio";
@@ -95,6 +98,7 @@
 "Clipboard" = "Área de Transferência";
 "Clipboard history is empty" = "O histórico da Área de Transferência está vazio";
 "Close Window" = "Fechar janela";
+"Closing the lid won't put your Mac to sleep for %@." = "Fechar a tampa não colocará o Mac em repouso por %@.";
 "Color" = "Cor";
 "Color Picker" = "Seletor de cores";
 "Copied" = "Copiado";
@@ -176,6 +180,8 @@
 "Indefinitely" = "Indefinidamente";
 "Insert" = "Inserir";
 "It is running from where it was downloaded. In Applications it stays installed and can open at login." = "Ele está sendo executado de onde foi baixado. Em Aplicativos ele fica instalado e pode abrir ao iniciar a sessão.";
+"Keep awake for" = "Manter acordado por";
+"Keep Awake on Lid Close" = "Manter acordado com a tampa fechada";
 "Keep new windows and apps you switch to in front" = "Manter na frente janelas novas e apps para os quais você muda";
 "Keep Awake" = "Manter acordado";
 "Keep them in front for" = "Mantê-los na frente por";
@@ -245,6 +251,7 @@
 "Not granted" = "Não concedido";
 "Not keeping awake" = "Sem manter acordado";
 "Not Now" = "Agora não";
+"Not set up yet" = "Ainda não configurado";
 "Nothing" = "Nada";
 "Nothing copied yet." = "Nada copiado ainda.";
 "Nothing logged yet." = "Nada registrado ainda.";
@@ -270,6 +277,7 @@
 "Open after hovering for" = "Abrir após passar por cima por";
 "Open at login" = "Abrir ao iniciar sessão";
 "Open Keyboard Shortcuts" = "Abrir Atalhos de Teclado";
+"Open Login Items" = "Abrir Itens de Início";
 "Open overlay" = "Abrir o painel";
 "Open System Settings" = "Abrir Ajustes do Sistema";
 "New windows and popups, and apps opened, clicked or picked with ⌘Tab or in Mission Control, are often away from the pointer; this leaves time to get there." = "Janelas novas e pop-ups, e apps que você abre, clica ou escolhe com ⌘Tab ou no Mission Control, costumam ficar longe do ponteiro; assim dá tempo de chegar lá.";
@@ -360,6 +368,7 @@
 "Show Desktop" = "Mostrar mesa";
 "Show device pickers" = "Mostrar seletores de dispositivo";
 "Show Dock Preview's hover area" = "Mostrar a área da Pré-visualização do Dock";
+"Show Keep Awake on Lid Close button" = "Mostrar o botão Manter acordado com a tampa fechada";
 "Show Microphone" = "Mostrar Microfone";
 "Show only windows on the current desktop" = "Mostrar apenas janelas da mesa atual";
 "Show Output" = "Mostrar Saída";
@@ -421,6 +430,9 @@
 "Top Right" = "Superior direito";
 "Top right corner" = "Canto superior direito";
 "Try Again" = "Tentar Novamente";
+"Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items." = "Ative no menu da barra de menus. Fechar a tampa então não coloca o Mac em repouso até o tempo acabar, e ele entra em repouso nesse momento se a tampa ainda estiver fechada. Precisa do ajudante em segundo plano do Estris, permitido uma vez em Itens de Início.";
+"Turn Off Keep Awake on Lid Close" = "Desativar Manter acordado com a tampa fechada";
+"Turn off: closing the lid puts your Mac to sleep again." = "Desativar: fechar a tampa volta a colocar o Mac em repouso.";
 "Unknown app" = "App desconhecido";
 "Unknown device %@" = "Dispositivo desconhecido %@";
 "Unmute" = "Ativar som";
@@ -437,6 +449,7 @@
 "Volume Down" = "Diminuir volume";
 "Volume Mixer" = "Mixer de volume";
 "Volume Up" = "Aumentar volume";
+"Waiting for approval" = "Aguardando aprovação";
 "Website" = "Site";
 "When off, the history keeps the order things were copied in, and ⌘V keeps pasting the last copied text." = "Quando desativado, o histórico mantém a ordem em que as coisas foram copiadas e ⌘V continua colando o último texto copiado.";
 "Width" = "Largura";
