@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-03
+
 - Keep Awake: a new Keep Awake on Lid Close button in the menu bar menu keeps your Mac awake with the lid closed for a while (1 hour by default, set in Settings > Keep Awake), then lets it sleep. It needs Estris's background helper, allowed once in Login Items.
+- Performance improvements and bug fixes.
 
 ## 0.4.2 - 2026-11-30
 
