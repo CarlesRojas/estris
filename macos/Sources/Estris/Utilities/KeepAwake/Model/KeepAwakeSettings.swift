@@ -40,6 +40,10 @@ enum KeepAwakeDuration: String, CaseIterable, Identifiable {
         case .indefinitely: nil
         }
     }
+
+    /// The choices for how long to keep awake with the lid closed: always a set time, as the
+    /// Mac may be in a bag.
+    static let lidCloseChoices: [Self] = [.fifteenMinutes, .thirtyMinutes, .oneHour, .twoHours, .fourHours, .eightHours]
 }
 
 /// Keep Awake preferences, persisted in UserDefaults.
@@ -48,6 +52,7 @@ final class KeepAwakeSettings: ObservableObject {
     static let defaultOnPower = KeepAwakeDuration.indefinitely
     static let defaultOnBattery = KeepAwakeDuration.oneHour
     static let defaultStartsScreenSaver = true
+    static let defaultLidClose = KeepAwakeDuration.oneHour
 
     private let defaults = UserDefaults.standard
 
@@ -70,6 +75,11 @@ final class KeepAwakeSettings: ObservableObject {
         didSet { defaults.set(onBattery.rawValue, forKey: Keys.onBattery) }
     }
 
+    /// How long Keep Awake on Lid Close lasts once turned on from the menu bar menu.
+    @Published var lidClose: KeepAwakeDuration {
+        didSet { defaults.set(lidClose.rawValue, forKey: Keys.lidClose) }
+    }
+
     init() {
         let defaults = UserDefaults.standard
         defaults.register(defaults: [Keys.startsScreenSaver: Self.defaultStartsScreenSaver])
@@ -77,6 +87,8 @@ final class KeepAwakeSettings: ObservableObject {
         startsScreenSaver = defaults.bool(forKey: Keys.startsScreenSaver)
         onPower = KeepAwakeDuration(rawValue: defaults.string(forKey: Keys.onPower) ?? "") ?? Self.defaultOnPower
         onBattery = KeepAwakeDuration(rawValue: defaults.string(forKey: Keys.onBattery) ?? "") ?? Self.defaultOnBattery
+        lidClose = KeepAwakeDuration(rawValue: defaults.string(forKey: Keys.lidClose) ?? "")
+            .flatMap { KeepAwakeDuration.lidCloseChoices.contains($0) ? $0 : nil } ?? Self.defaultLidClose
     }
 
     /// Back to the default durations and the screen saver; the on/off switch stays.
@@ -84,6 +96,7 @@ final class KeepAwakeSettings: ObservableObject {
         onPower = Self.defaultOnPower
         onBattery = Self.defaultOnBattery
         startsScreenSaver = Self.defaultStartsScreenSaver
+        lidClose = Self.defaultLidClose
     }
 
     private enum Keys {
@@ -91,6 +104,7 @@ final class KeepAwakeSettings: ObservableObject {
         static let onPower = "keepAwakeOnPower"
         static let onBattery = "keepAwakeOnBattery"
         static let startsScreenSaver = "keepAwakeStartsScreenSaver"
+        static let lidClose = "keepAwakeLidClose"
     }
 }
 
@@ -130,6 +144,15 @@ final class KeepAwakeStatus: ObservableObject {
     var remaining: TimeInterval? {
         guard state == .active, !otherAppKeepsDisplayOn, let limit else { return nil }
         return max(0, limit - idleTime)
+    }
+
+    /// "4:05" or "1:04:05".
+    static func countdown(_ seconds: TimeInterval) -> String {
+        let total = Int(seconds)
+        let hours = total / 3600
+        let minutes = total / 60 % 60
+        let rest = total % 60
+        return hours > 0 ? String(format: "%d:%02d:%02d", hours, minutes, rest) : String(format: "%d:%02d", minutes, rest)
     }
 
     /// Seconds since the last mouse, keyboard or trackpad input.

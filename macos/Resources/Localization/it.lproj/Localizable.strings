@@ -47,6 +47,7 @@
 "After 5 seconds" = "Dopo 5 secondi";
 "All Utilities" = "Tutte le utility";
 "Allow" = "Consenti";
+"Allow Estris in Login Items to keep your Mac awake with the lid closed." = "Consenti Estris in Elementi login per tenere sveglio il Mac con lo schermo chiuso.";
 "Allow System Audio Recording to change each app's sound." = "Consenti la Registrazione audio di sistema per cambiare l'audio di ogni app.";
 "Allow what %@ needs?" = "Consentire ciò di cui ha bisogno %@?";
 "Allowed" = "Consentito";
@@ -64,6 +65,8 @@
 "Arrange All Windows" = "Disponi tutte le finestre";
 "Auto Arrange All Windows" = "Disponi tutte le finestre";
 "Auto Quit" = "Chiusura automatica";
+"Awake with the lid closed for" = "Sveglio con lo schermo chiuso ancora per";
+"Background helper" = "Assistente in background";
 "Battery" = "Batteria";
 "Bottom edge: thirds" = "Bordo inferiore: terzi";
 "Bottom edge: two thirds when sliding to the middle" = "Bordo inferiore: due terzi scorrendo verso il centro";
@@ -95,6 +98,7 @@
 "Clipboard" = "Appunti";
 "Clipboard history is empty" = "La cronologia degli appunti è vuota";
 "Close Window" = "Chiudi finestra";
+"Closing the lid won't put your Mac to sleep for %@." = "Chiudere lo schermo non metterà il Mac in stop per %@.";
 "Color" = "Colore";
 "Color Picker" = "Contagocce";
 "Copied" = "Copiato";
@@ -176,6 +180,8 @@
 "Indefinitely" = "Senza limite";
 "Insert" = "Inserisci";
 "It is running from where it was downloaded. In Applications it stays installed and can open at login." = "È in esecuzione da dove è stato scaricato. In Applicazioni resta installato e può aprirsi all’accesso.";
+"Keep awake for" = "Tieni sveglio per";
+"Keep Awake on Lid Close" = "Tieni sveglio con lo schermo chiuso";
 "Keep new windows and apps you switch to in front" = "Mantieni in primo piano le nuove finestre e le app a cui passi";
 "Keep Awake" = "Mantieni attivo";
 "Keep them in front for" = "Mantienile in primo piano per";
@@ -245,6 +251,7 @@
 "Not granted" = "Non concesso";
 "Not keeping awake" = "Non mantiene attivo";
 "Not Now" = "Non ora";
+"Not set up yet" = "Non ancora configurato";
 "Nothing" = "Niente";
 "Nothing copied yet." = "Non hai ancora copiato nulla.";
 "Nothing logged yet." = "Ancora nessun registro.";
@@ -270,6 +277,7 @@
 "Open after hovering for" = "Apri dopo un passaggio di";
 "Open at login" = "Apri al login";
 "Open Keyboard Shortcuts" = "Apri Abbreviazioni da tastiera";
+"Open Login Items" = "Apri Elementi login";
 "Open overlay" = "Apri il pannello";
 "Open System Settings" = "Apri Impostazioni di Sistema";
 "New windows and popups, and apps opened, clicked or picked with ⌘Tab or in Mission Control, are often away from the pointer; this leaves time to get there." = "Nuove finestre e popup, e le app aperte, cliccate o scelte con ⌘Tab o in Mission Control, sono spesso lontane dal puntatore; così hai il tempo di arrivarci.";
@@ -360,6 +368,7 @@
 "Show Desktop" = "Mostra scrivania";
 "Show device pickers" = "Mostra i selettori di dispositivo";
 "Show Dock Preview's hover area" = "Mostra l'area dell'Anteprima del Dock";
+"Show Keep Awake on Lid Close button" = "Mostra il pulsante Tieni sveglio con lo schermo chiuso";
 "Show Microphone" = "Mostra Microfono";
 "Show only windows on the current desktop" = "Mostra solo le finestre della scrivania attuale";
 "Show Output" = "Mostra Uscita";
@@ -421,6 +430,9 @@
 "Top Right" = "In alto a destra";
 "Top right corner" = "Angolo in alto a destra";
 "Try Again" = "Riprova";
+"Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items." = "Attivalo dal menu della barra dei menu. Chiudere lo schermo non metterà allora il Mac in stop finché il tempo non scade, e andrà in stop in quel momento se lo schermo è ancora chiuso. Richiede l’assistente in background di Estris, consentito una volta in Elementi login.";
+"Turn Off Keep Awake on Lid Close" = "Disattiva Tieni sveglio con lo schermo chiuso";
+"Turn off: closing the lid puts your Mac to sleep again." = "Disattiva: chiudere lo schermo rimette il Mac in stop.";
 "Unknown app" = "App sconosciuta";
 "Unknown device %@" = "Dispositivo sconosciuto %@";
 "Unmute" = "Riattiva audio";
@@ -437,6 +449,7 @@
 "Volume Down" = "Abbassa volume";
 "Volume Mixer" = "Mixer del volume";
 "Volume Up" = "Alza volume";
+"Waiting for approval" = "In attesa di approvazione";
 "Website" = "Sito web";
 "When off, the history keeps the order things were copied in, and ⌘V keeps pasting the last copied text." = "Se disattivo, la cronologia mantiene l’ordine di copia e ⌘V continua a incollare l’ultimo testo copiato.";
 "Width" = "Larghezza";

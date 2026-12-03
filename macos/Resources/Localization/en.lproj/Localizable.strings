@@ -47,6 +47,7 @@
 "After 5 seconds" = "After 5 seconds";
 "All Utilities" = "All Utilities";
 "Allow" = "Allow";
+"Allow Estris in Login Items to keep your Mac awake with the lid closed." = "Allow Estris in Login Items to keep your Mac awake with the lid closed.";
 "Allow System Audio Recording to change each app's sound." = "Allow System Audio Recording to change each app's sound.";
 "Allow what %@ needs?" = "Allow what %@ needs?";
 "Allowed" = "Allowed";
@@ -64,6 +65,8 @@
 "Arrange All Windows" = "Arrange All Windows";
 "Auto Arrange All Windows" = "Auto Arrange All Windows";
 "Auto Quit" = "Auto Quit";
+"Awake with the lid closed for" = "Awake with the lid closed for";
+"Background helper" = "Background helper";
 "Battery" = "Battery";
 "Bottom edge: thirds" = "Bottom edge: thirds";
 "Bottom edge: two thirds when sliding to the middle" = "Bottom edge: two thirds when sliding to the middle";
@@ -95,6 +98,7 @@
 "Clipboard" = "Clipboard";
 "Clipboard history is empty" = "Clipboard history is empty";
 "Close Window" = "Close Window";
+"Closing the lid won't put your Mac to sleep for %@." = "Closing the lid won't put your Mac to sleep for %@.";
 "Color" = "Color";
 "Color Picker" = "Color Picker";
 "Copied" = "Copied";
@@ -176,6 +180,8 @@
 "Indefinitely" = "Indefinitely";
 "Insert" = "Insert";
 "It is running from where it was downloaded. In Applications it stays installed and can open at login." = "It is running from where it was downloaded. In Applications it stays installed and can open at login.";
+"Keep awake for" = "Keep awake for";
+"Keep Awake on Lid Close" = "Keep Awake on Lid Close";
 "Keep new windows and apps you switch to in front" = "Keep new windows and apps you switch to in front";
 "Keep Awake" = "Keep Awake";
 "Keep them in front for" = "Keep them in front for";
@@ -245,6 +251,7 @@
 "Not granted" = "Not granted";
 "Not keeping awake" = "Not keeping awake";
 "Not Now" = "Not Now";
+"Not set up yet" = "Not set up yet";
 "Nothing" = "Nothing";
 "Nothing copied yet." = "Nothing copied yet.";
 "Nothing logged yet." = "Nothing logged yet.";
@@ -270,6 +277,7 @@
 "Open after hovering for" = "Open after hovering for";
 "Open at login" = "Open at login";
 "Open Keyboard Shortcuts" = "Open Keyboard Shortcuts";
+"Open Login Items" = "Open Login Items";
 "Open overlay" = "Open overlay";
 "Open System Settings" = "Open System Settings";
 "New windows and popups, and apps opened, clicked or picked with ⌘Tab or in Mission Control, are often away from the pointer; this leaves time to get there." = "New windows and popups, and apps opened, clicked or picked with ⌘Tab or in Mission Control, are often away from the pointer; this leaves time to get there.";
@@ -360,6 +368,7 @@
 "Show Desktop" = "Show Desktop";
 "Show device pickers" = "Show device pickers";
 "Show Dock Preview's hover area" = "Show Dock Preview's hover area";
+"Show Keep Awake on Lid Close button" = "Show Keep Awake on Lid Close button";
 "Show Microphone" = "Show Microphone";
 "Show only windows on the current desktop" = "Show only windows on the current desktop";
 "Show Output" = "Show Output";
@@ -421,6 +430,9 @@
 "Top Right" = "Top Right";
 "Top right corner" = "Top right corner";
 "Try Again" = "Try Again";
+"Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items." = "Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items.";
+"Turn Off Keep Awake on Lid Close" = "Turn Off Keep Awake on Lid Close";
+"Turn off: closing the lid puts your Mac to sleep again." = "Turn off: closing the lid puts your Mac to sleep again.";
 "Unknown app" = "Unknown app";
 "Unknown device %@" = "Unknown device %@";
 "Unmute" = "Unmute";
@@ -437,6 +449,7 @@
 "Volume Down" = "Volume Down";
 "Volume Mixer" = "Volume Mixer";
 "Volume Up" = "Volume Up";
+"Waiting for approval" = "Waiting for approval";
 "Website" = "Website";
 "When off, the history keeps the order things were copied in, and ⌘V keeps pasting the last copied text." = "When off, the history keeps the order things were copied in, and ⌘V keeps pasting the last copied text.";
 "Width" = "Width";

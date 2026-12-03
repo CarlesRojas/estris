@@ -2,8 +2,8 @@ import AppKit
 import SwiftUI
 
 /// What clicking the menu bar icon shows, in the clipboard overlay's default frosted look: an
-/// update when one is out, the Volume Mixer, the Clipboard and the Color Picker while
-/// each is on (the parts chosen in Settings > Menu Bar), then Settings and Quit side by side.
+/// update when one is out, the Volume Mixer, the Clipboard, the Color Picker and Keep Awake
+/// while each is on (the parts chosen in Settings > Menu Bar), then Settings and Quit side by side.
 struct MenuBarMenu: View {
     static let width: CGFloat = 360
 
@@ -14,10 +14,13 @@ struct MenuBarMenu: View {
     @ObservedObject var clipboardSettings: ClipboardSettings
     @ObservedObject var history: ClipboardHistory
     @ObservedObject var colorPickerSettings: ColorPickerSettings
+    @ObservedObject var keepAwakeSettings: KeepAwakeSettings
+    @ObservedObject var lidAwake: LidAwake
     let paste: (ClipItem) -> Void
     let clearHistory: () -> Void
     let pickColor: () -> Void
     let copyColor: (String) -> Void
+    let keepAwakeOnLidClose: () -> Void
     let openSettings: () -> Void
     let quit: () -> Void
     let update: () -> Void
@@ -29,7 +32,8 @@ struct MenuBarMenu: View {
             && ((settings.showsSystem && (settings.showsOutput || settings.showsInput)) || settings.showsApps)
         let clipboard = clipboardSettings.isEnabled && (settings.showsClipboardHistory || settings.showsClearHistory)
         let colorPicker = colorPickerSettings.isEnabled && (settings.showsColorPicker || settings.showsRecentColors)
-        return mixer || clipboard || colorPicker || updates.availableVersion != nil
+        let keepAwake = keepAwakeSettings.isEnabled && settings.showsLidClose
+        return mixer || clipboard || colorPicker || keepAwake || updates.availableVersion != nil
     }
 
     var body: some View {
@@ -93,6 +97,11 @@ struct MenuBarMenu: View {
                     if settings.showsColorPicker {
                         menuButton("Pick a Color", symbol: "eyedropper", action: pickColor)
                     }
+                }
+            }
+            if keepAwakeSettings.isEnabled && settings.showsLidClose {
+                group("Keep Awake") {
+                    lidCloseRow
                 }
             }
             HStack(spacing: 8) {
@@ -167,6 +176,39 @@ struct MenuBarMenu: View {
         .padding(Self.padding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Self.groupFill, in: RoundedRectangle(cornerRadius: Self.groupRadius, style: .continuous))
+    }
+
+    /// Off at first: a click keeps the Mac awake with the lid closed for the time chosen in
+    /// Settings. Then filled with the accent colour, with the time left, and a click turns it off.
+    @ViewBuilder private var lidCloseRow: some View {
+        if let endsAt = lidAwake.endsAt {
+            Button { lidAwake.turnOff() } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "laptopcomputer")
+                    Text("Keep Awake on Lid Close")
+                    Spacer(minLength: 8)
+                    TimelineView(.periodic(from: .now, by: 1)) { _ in
+                        Text(verbatim: KeepAwakeStatus.countdown(max(0, endsAt.timeIntervalSinceNow)))
+                            .monospacedDigit()
+                    }
+                    Image(systemName: "xmark.circle.fill")
+                }
+                .padding(.horizontal, 12)
+                .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .background(Color.accentColor, in: Capsule())
+            .help("Turn off: closing the lid puts your Mac to sleep again.")
+            .accessibilityLabel(Text("Turn Off Keep Awake on Lid Close"))
+        } else {
+            if lidAwake.helperStatus == .requiresApproval {
+                WarningLabel("Allow Estris in Login Items to keep your Mac awake with the lid closed.")
+            }
+            menuButton("Keep Awake on Lid Close", symbol: "laptopcomputer", action: keepAwakeOnLidClose)
+                .help("Closing the lid won't put your Mac to sleep for \(keepAwakeSettings.lidClose.title).")
+        }
     }
 
     private func header(_ title: LocalizedStringKey) -> some View {

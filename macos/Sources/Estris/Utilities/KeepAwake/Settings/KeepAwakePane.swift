@@ -1,10 +1,12 @@
+import ServiceManagement
 import SwiftUI
 
 /// The Keep Awake settings pane: the on/off switch, how long for each power source, and what
-/// it is doing now.
+/// it is doing now; how long Keep Awake on Lid Close lasts and whether its helper is allowed.
 struct KeepAwakePane: View {
     @ObservedObject var settings: KeepAwakeSettings
     @ObservedObject var status: KeepAwakeStatus
+    @ObservedObject var lidAwake: LidAwake
 
     var body: some View {
         VStack(spacing: 0) {
@@ -23,6 +25,29 @@ struct KeepAwakePane: View {
                         .resetMenu($settings.onBattery, to: KeepAwakeSettings.defaultOnBattery)
                     Toggle("Start the screen saver instead of sleeping", isOn: $settings.startsScreenSaver)
                         .resetMenu($settings.startsScreenSaver, to: KeepAwakeSettings.defaultStartsScreenSaver)
+                }
+                Section {
+                    Picker("Keep awake for", selection: $settings.lidClose) {
+                        ForEach(KeepAwakeDuration.lidCloseChoices) { duration in
+                            Text(duration.title).tag(duration)
+                        }
+                    }
+                    .resetMenu($settings.lidClose, to: KeepAwakeSettings.defaultLidClose)
+                    LabeledContent("Background helper") {
+                        HStack(spacing: 8) {
+                            Text(helperText)
+                                .foregroundStyle(.secondary)
+                            if lidAwake.helperStatus != .enabled {
+                                Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Keep Awake on Lid Close")
+                } footer: {
+                    Text("Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items.")
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 if settings.isEnabled {
                     Section("Status") {
@@ -43,6 +68,13 @@ struct KeepAwakePane: View {
                                             .monospacedDigit()
                                     }
                                 }
+                                if let endsAt = lidAwake.endsAt {
+                                    Divider().padding(.vertical, 8)
+                                    LabeledContent("Awake with the lid closed for") {
+                                        Text(KeepAwakeStatus.countdown(max(0, endsAt.timeIntervalSinceNow)))
+                                            .monospacedDigit()
+                                    }
+                                }
                             }
                         }
                     }
@@ -56,6 +88,20 @@ struct KeepAwakePane: View {
             .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        // Approval changes in System Settings, so it is read again when the pane shows and
+        // when Estris comes back to the front.
+        .onAppear { lidAwake.refreshStatus() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            lidAwake.refreshStatus()
+        }
+    }
+
+    private var helperText: String {
+        switch lidAwake.helperStatus {
+        case .enabled: return String(localized: "Allowed")
+        case .requiresApproval: return String(localized: "Waiting for approval")
+        default: return String(localized: "Not set up yet")
+        }
     }
 
     private func picker(_ title: LocalizedStringKey, selection: Binding<KeepAwakeDuration>) -> some View {
@@ -86,15 +132,6 @@ struct KeepAwakePane: View {
     /// Mac is being used.
     private func countdownText(_ remaining: TimeInterval) -> String {
         guard let limit = status.limit else { return "" }
-        return Self.countdown(status.idleTime < Self.activeWindow ? limit : remaining.rounded(.down))
-    }
-
-    /// "4:05" or "1:04:05".
-    private static func countdown(_ seconds: TimeInterval) -> String {
-        let total = Int(seconds)
-        let hours = total / 3600
-        let minutes = total / 60 % 60
-        let rest = total % 60
-        return hours > 0 ? String(format: "%d:%02d:%02d", hours, minutes, rest) : String(format: "%d:%02d", minutes, rest)
+        return KeepAwakeStatus.countdown(status.idleTime < Self.activeWindow ? limit : remaining.rounded(.down))
     }
 }

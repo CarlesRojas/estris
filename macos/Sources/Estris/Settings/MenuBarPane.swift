@@ -70,6 +70,10 @@ struct MenuBarPane: View {
                     Toggle("Show recent colors", isOn: $settings.showsRecentColors)
                         .resetMenu($settings.showsRecentColors, to: MenuBarSettings.Default.showsRecentColors)
                 }
+                Section("Keep Awake") {
+                    Toggle("Show Keep Awake on Lid Close button", isOn: $settings.showsLidClose)
+                        .resetMenu($settings.showsLidClose, to: MenuBarSettings.Default.showsLidClose)
+                }
                 Section {
                     Button("Reset to Defaults") { settings.reset() }
                 }

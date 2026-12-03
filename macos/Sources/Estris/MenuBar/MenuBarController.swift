@@ -15,16 +15,18 @@ final class MenuBarController: NSObject {
     private let volumeMixer: VolumeMixer
     private let clipboard: ClipboardManager
     private let colorPicker: ScreenColorPicker
+    private let keepAwake: KeepAwake
     private let openSettings: () -> Void
     private var statusItem: NSStatusItem?
     private var panel: MenuBarPanel?
     private var observers: Set<AnyCancellable> = []
     private var clickMonitors: [Any] = []
 
-    init(volumeMixer: VolumeMixer, clipboard: ClipboardManager, colorPicker: ScreenColorPicker, openSettings: @escaping () -> Void) {
+    init(volumeMixer: VolumeMixer, clipboard: ClipboardManager, colorPicker: ScreenColorPicker, keepAwake: KeepAwake, openSettings: @escaping () -> Void) {
         self.volumeMixer = volumeMixer
         self.clipboard = clipboard
         self.colorPicker = colorPicker
+        self.keepAwake = keepAwake
         self.openSettings = openSettings
     }
 
@@ -51,6 +53,8 @@ final class MenuBarController: NSObject {
     private func open() {
         let panel = panel ?? makePanel()
         self.panel = panel
+        // Approved in System Settings since the menu last opened, perhaps.
+        keepAwake.lidAwake.refreshStatus()
         let menu = MenuBarMenu(
             settings: settings,
             mixerSettings: volumeMixer.settings,
@@ -59,6 +63,8 @@ final class MenuBarController: NSObject {
             clipboardSettings: clipboard.settings,
             history: clipboard.history,
             colorPickerSettings: colorPicker.settings,
+            keepAwakeSettings: keepAwake.settings,
+            lidAwake: keepAwake.lidAwake,
             paste: { [weak self] item in
                 // Closed first, so the paste goes to the app in front.
                 self?.close()
@@ -72,6 +78,12 @@ final class MenuBarController: NSObject {
             copyColor: { [weak self] hex in
                 self?.close()
                 self?.colorPicker.copy(hex: hex)
+            },
+            keepAwakeOnLidClose: { [weak self] in
+                guard let self else { return }
+                // Until the helper is approved this opens System Settings: out of the way.
+                if self.keepAwake.lidAwake.helperStatus != .enabled { self.close() }
+                self.keepAwake.keepAwakeOnLidClose()
             },
             openSettings: { [weak self] in
                 self?.close()

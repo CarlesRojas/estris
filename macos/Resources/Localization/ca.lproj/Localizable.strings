@@ -47,6 +47,7 @@
 "After 5 seconds" = "Al cap de 5 segons";
 "All Utilities" = "Totes les utilitats";
 "Allow" = "Permet";
+"Allow Estris in Login Items to keep your Mac awake with the lid closed." = "Permet Estris a Ítems d’inici per mantenir el Mac despert amb la tapa tancada.";
 "Allow System Audio Recording to change each app's sound." = "Permet la Gravació d'àudio del sistema per canviar el so de cada app.";
 "Allow what %@ needs?" = "Vols permetre el que necessita %@?";
 "Allowed" = "Permès";
@@ -64,6 +65,8 @@
 "Arrange All Windows" = "Organitza totes les finestres";
 "Auto Arrange All Windows" = "Organitzar totes les finestres";
 "Auto Quit" = "Tancament automàtic";
+"Awake with the lid closed for" = "Despert amb la tapa tancada durant";
+"Background helper" = "Ajudant en segon pla";
 "Battery" = "Bateria";
 "Bottom edge: thirds" = "Vora inferior: terços";
 "Bottom edge: two thirds when sliding to the middle" = "Vora inferior: dos terços en lliscar cap al centre";
@@ -95,6 +98,7 @@
 "Clipboard" = "Porta-retalls";
 "Clipboard history is empty" = "L’historial del porta-retalls és buit";
 "Close Window" = "Tanca la finestra";
+"Closing the lid won't put your Mac to sleep for %@." = "Tancar la tapa no posarà el Mac en repòs durant %@.";
 "Color" = "Color";
 "Color Picker" = "Selector de color";
 "Copied" = "Copiat";
@@ -176,6 +180,8 @@
 "Indefinitely" = "Indefinidament";
 "Insert" = "Insereix";
 "It is running from where it was downloaded. In Applications it stays installed and can open at login." = "S’està executant des d’on es va baixar. A Aplicacions queda instal·lat i es pot obrir en iniciar la sessió.";
+"Keep awake for" = "Mantén despert durant";
+"Keep Awake on Lid Close" = "Mantén despert amb la tapa tancada";
 "Keep new windows and apps you switch to in front" = "Mantén al davant les finestres noves i les apps a les quals canvies";
 "Keep Awake" = "Mantén despert";
 "Keep them in front for" = "Mantén-les al davant durant";
@@ -245,6 +251,7 @@
 "Not granted" = "No concedit";
 "Not keeping awake" = "No es manté despert";
 "Not Now" = "Ara no";
+"Not set up yet" = "Encara no configurat";
 "Nothing" = "Res";
 "Nothing copied yet." = "Encara no has copiat res.";
 "Nothing logged yet." = "Encara no hi ha cap registre.";
@@ -270,6 +277,7 @@
 "Open after hovering for" = "Obre després de passar per sobre";
 "Open at login" = "Obre en iniciar la sessió";
 "Open Keyboard Shortcuts" = "Obre les dreceres de teclat";
+"Open Login Items" = "Obre Ítems d’inici";
 "Open overlay" = "Obre el tauler";
 "Open System Settings" = "Obre Configuració del Sistema";
 "New windows and popups, and apps opened, clicked or picked with ⌘Tab or in Mission Control, are often away from the pointer; this leaves time to get there." = "Les finestres noves i els popups, i les apps que obres, on fas clic o que tries amb ⌘Tab o al Mission Control, sovint queden lluny del punter; així hi ha temps d’arribar-hi.";
@@ -360,6 +368,7 @@
 "Show Desktop" = "Mostra l’escriptori";
 "Show device pickers" = "Mostra els selectors de dispositiu";
 "Show Dock Preview's hover area" = "Mostra l'àrea de la Previsualització del Dock";
+"Show Keep Awake on Lid Close button" = "Mostra el botó Mantén despert amb la tapa tancada";
 "Show Microphone" = "Mostra Micròfon";
 "Show only windows on the current desktop" = "Mostra només les finestres de l'escriptori actual";
 "Show Output" = "Mostra Sortida";
@@ -421,6 +430,9 @@
 "Top Right" = "A dalt a la dreta";
 "Top right corner" = "Cantonada superior dreta";
 "Try Again" = "Torna-ho a provar";
+"Turn it on from the menu bar menu. Closing the lid then doesn't put your Mac to sleep until the time is up, and it sleeps then if the lid is still closed. It needs Estris's background helper, allowed once in Login Items." = "Activa-ho des del menú de la barra de menús. Aleshores tancar la tapa no posa el Mac en repòs fins que s’acaba el temps, i s’hi posa llavors si la tapa continua tancada. Necessita l’ajudant en segon pla d’Estris, permès un cop a Ítems d’inici.";
+"Turn Off Keep Awake on Lid Close" = "Desactiva Mantén despert amb la tapa tancada";
+"Turn off: closing the lid puts your Mac to sleep again." = "Desactiva: tancar la tapa torna a posar el Mac en repòs.";
 "Unknown app" = "App desconeguda";
 "Unknown device %@" = "Dispositiu desconegut %@";
 "Unmute" = "Activa el so";
@@ -437,6 +449,7 @@
 "Volume Down" = "Abaixa el volum";
 "Volume Mixer" = "Mesclador de volum";
 "Volume Up" = "Apuja el volum";
+"Waiting for approval" = "Esperant aprovació";
 "Website" = "Lloc web";
 "When off, the history keeps the order things were copied in, and ⌘V keeps pasting the last copied text." = "Si està desactivat, l’historial manté l’ordre en què es van copiar les coses i ⌘V continua enganxant l’últim text copiat.";
 "Width" = "Amplada";
