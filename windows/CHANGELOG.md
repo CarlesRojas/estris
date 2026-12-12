@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Hot Corners: bringing the windows back after Show Desktop no longer leaves one of them stuck always on top of every other window.
+
 ## 1.3.0 - 2026-11-22
 
 - New utility, Accent Menu: hold down a letter key while typing to choose an accented version of it, such as é, ñ or ç, as on a Mac.
