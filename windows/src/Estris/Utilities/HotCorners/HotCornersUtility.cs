@@ -19,7 +19,7 @@ namespace Estris.Utilities.HotCorners;
 /// corner forgets the shown desktop.
 public sealed partial class HotCornersUtility(AppLog log) : IUtility
 {
-    private const int Win = 0x5B, Shift = 0xA0, VkA = 0x41, VkM = 0x4D, VkN = 0x4E, VkS = 0x53, VkW = 0x57;
+    private const int Win = 0x5B, VkA = 0x41, VkM = 0x4D, VkN = 0x4E, VkS = 0x53, VkW = 0x57;
     /// How long Search waits for Start to open on the corner's screen before switching it to search.
     private const int StartOpenMilliseconds = 1000, StartPollMilliseconds = 20;
     /// Start and Search, which share a window.
@@ -68,6 +68,8 @@ public sealed partial class HotCornersUtility(AppLog log) : IUtility
     private POINT pendingPoint;
     /// A corner showed the desktop, and nothing has been opened since.
     private bool isDesktopShown;
+    /// The windows it took away, front-most first.
+    private List<nint> desktopWindows = [];
 
     public void Start()
     {
@@ -291,18 +293,55 @@ public sealed partial class HotCornersUtility(AppLog log) : IUtility
     /// Minimizes every window, then brings them back. Not Win+D: it toggles, and opening Task View
     /// over the desktop it showed leaves it thinking the desktop is still shown, so a push did
     /// nothing. A window opened since the desktop showed means the next push hides it again.
+    ///
+    /// Win+M shows the desktop, but the windows come back here rather than through Win+Shift+M:
+    /// Explorer's way back (Win+D's too) makes the window it restores right behind an
+    /// always-on-top one always on top as well, so a normal window ended up stuck over everything.
     private void ToggleDesktop(string front)
     {
         if (isDesktopShown && (front.Length == 0 || DesktopClasses.Contains(front)))
         {
-            InputSender.Chord(Win, Shift, VkM);
+            RestoreDesktop();
             isDesktopShown = false;
         }
         else
         {
+            desktopWindows = WindowsInSight();
             InputSender.Chord(Win, VkM);
             isDesktopShown = true;
         }
+    }
+
+    /// The windows Win+M minimizes, front-most first: shown, not minimized, on this desktop, in
+    /// the taskbar's sense (no owner, not a tool window) and with a minimize button.
+    private static List<nint> WindowsInSight()
+    {
+        var windows = new List<nint>();
+        WindowNative.EnumWindows((hwnd, _) =>
+        {
+            var style = GetWindowLongPtr(hwnd, GWL_STYLE);
+            var exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
+            if (IsWindowVisible(hwnd) && !IsIconic(hwnd) && (style & WS_MINIMIZEBOX) != 0 && (exStyle & WS_EX_TOOLWINDOW) == 0
+                && WindowNative.GetWindow(hwnd, WindowNative.GW_OWNER) == 0 && !IsCloaked(hwnd))
+                windows.Add(hwnd);
+            return true;
+        }, 0);
+        return windows;
+    }
+
+    private static bool IsCloaked(nint hwnd) =>
+        WindowNative.DwmGetWindowAttribute(hwnd, WindowNative.DWMWA_CLOAKED, out int cloak, sizeof(int)) == 0 && cloak != 0;
+
+    /// Brings back, from the back, the windows the desktop took away that are still minimized, so
+    /// they end up in the order they were in and the front one active.
+    private void RestoreDesktop()
+    {
+        for (var i = desktopWindows.Count - 1; i >= 0; i--)
+        {
+            var hwnd = desktopWindows[i];
+            if (WindowNative.IsWindow(hwnd) && IsIconic(hwnd)) ShowWindowAsync(hwnd, SW_RESTORE);
+        }
+        desktopWindows = [];
     }
 
     private void PressOrChord(POINT corner, string button, params int[] chord)
@@ -472,4 +511,7 @@ public sealed partial class HotCornersUtility(AppLog log) : IUtility
     }
 
     [LibraryImport("shell32")] private static partial int SHQueryUserNotificationState(out int state);
+    [LibraryImport("user32")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool ShowWindowAsync(nint hwnd, int command);
+    private const int SW_RESTORE = 9;
+    private const long WS_MINIMIZEBOX = 0x20000;
 }
