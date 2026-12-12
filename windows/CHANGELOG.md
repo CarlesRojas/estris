@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+## 1.3.1 - 2026-12-12
+
 - Hot Corners: bringing the windows back after Show Desktop no longer leaves one of them stuck always on top of every other window.
+- Performance improvements and bug fixes.
 
 ## 1.3.0 - 2026-11-22
 
